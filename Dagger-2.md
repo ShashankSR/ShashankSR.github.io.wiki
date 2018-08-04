@@ -112,27 +112,28 @@ public class DaggerMyComponent implements MyComponent {
 ```
 
 **What are the optimisations which Dagger2 uses to reduce code bloat and memory footprint in Android ?**
+
 * Inline functions.
 * Binds method. Binds annotation that generates a optimised provider for simple delegation.
 
 
- Explain the working of Dagger’s @Inject, @Provides, @Module, @Component, @Binds,  @IntoMap, @Multibinds
+** Explain the working of Dagger’s @Inject, @Provides, @Module, @Component, @Binds,  @IntoMap, @Multibinds**
 
 @Provides informs the dagger compiler that the return type is provided here. @Module encapsulates a group of provides methods. @Component is the Main source tree where dagger starts creating a dependency graph.
 
-What does @contributesAndroidInjector do ? 
+**What does @contributesAndroidInjector do ? **
 
 It provides AndroidInjector of given type 
 
-What is an AndroidInjector
+**What is an AndroidInjector**
 
 Android injector is a interface provided by dagger to inject core android components like Activities, Fragments, Services and Broadcast receivers
 
-What is DispatchingAndroidInjector ?
+**What is DispatchingAndroidInjector ?**
 
 Concrete implementation of Android Injector
 
-How do we inject Android’s core components and how does dagger-android solve the problem ?
+**How do we inject Android’s core components and how does dagger-android solve the problem ?**
 
 Android’s core components like Activity and Fragments are instantiated by the Android system. This poses problems for dependency injection since we can’t instantiate the components. Dagger2, provides a class called AndroidInjection, which takes an activity or fragment that is already instantiated by the system and uses it to inject the fields.  AndroidInjection class injects this core component into a implementation of the Android Injector interface which is usually a DispatchingAndroidInjector.
 Dispatching android injector in-turn has a variable of type which is injected by AndroidInjectionModule
@@ -141,18 +142,19 @@ It finds a relevant AndroidInjector.Factory and inject into that.
 
 <<And some magic happens>>
 
-Explain scopes in Dagger
+**Explain scopes in Dagger**
 
-What is a qualifier How to use it in dagger?
+**What is a qualifier How to use it in dagger?**
 
-How is Dagger's dependency graph built ? How can we use subcomponents and scopes to create a modular graph ?
+**How is Dagger's dependency graph built ? How can we use subcomponents and scopes to create a modular graph ?**
 
-Write a sample generated code for dagger2 Android.
+**Write a sample generated code for dagger2 Android.**
 
-What are Dagger multi-bindings ?
+**What are Dagger multi-bindings ?**
 
 Dagger multi-bindings allow a module to contribute to a collection of injectable object. Consider the following example
 
+```java
 public class University {
     @Inject
     public University (Map <String,Degree> degreeMap) {
@@ -187,6 +189,7 @@ public class MechanicalEngineeringModule {
     }
 }
 
+```
 The above two modules can be independent of each other. Similar to map we also have @IntoSet which populates a Set collection
 
 What problem does Dagger-Android solve ?
